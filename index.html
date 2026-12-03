@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영국 비밀 단체 고서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@700;800&family=IM+Fell+English:ital@0;1&family=Nanum+Pen+Script&display=block" rel="stylesheet">
+<style>
+/* VOICE: hushed, scholarly, a little sinister — a private society's handbook
+   IDEA: a Victorian octavo bound in oxblood leather, lying open on a green desk
+   PICTURE: the book itself, leaves that turn in 3D, marbled endpapers, gilt tooling
+   COLOUR and TYPE: aged paper #f2e7cd, ink #2a1d12, oxblood #6e1c18, gilt #c9a24a; Gowun Batang body, Nanum Myeongjo titles, IM Fell English folios
+   LAYOUT: book centred on the desk, scaled to fit; spread above 760px, single leaf below */
+:root{color-scheme:dark;--bg:#16201b;--ink:#e9dcbf;--gilt:#c9a24a;--ox:#6e1c18}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 40%,#22302a 0,#16201b 60%,#0e1511 100%);color:var(--ink);font:16px/1.55 "Gowun Batang",serif;overflow:hidden;display:flex;flex-direction:column}
+.stage{flex:1;display:grid;place-items:center;padding:16px 12px 4px;position:relative}
+.scaler{position:relative}
+.book{position:absolute;left:0;top:0;transform-origin:0 0;perspective:2600px}
+.shift{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.645,.045,.355,1)}
+.leaf{position:absolute;top:0;height:640px;width:440px;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.645,.045,.355,1)}
+.leaf.flipped{transform:rotateY(-180deg)}
+.single .leaf.flipped{visibility:hidden;transition:transform .9s cubic-bezier(.645,.045,.355,1),visibility 0s .9s}
+.noanim .leaf,.noanim .shift{transition:none!important}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;cursor:pointer}
+.face.back{transform:rotateY(180deg)}
+.paper{background-color:#f2e7cd;color:#2a1d12;box-shadow:inset 0 0 44px rgba(120,80,30,.24)}
+.paper.r{background-image:linear-gradient(to right,rgba(70,40,12,.30),rgba(70,40,12,0) 9%),radial-gradient(circle at 88% 10%,rgba(160,110,50,.13),transparent 26%),radial-gradient(circle at 70% 94%,rgba(150,100,40,.12),transparent 30%)}
+.paper.l{background-image:linear-gradient(to left,rgba(70,40,12,.30),rgba(70,40,12,0) 9%),radial-gradient(circle at 12% 10%,rgba(160,110,50,.13),transparent 26%),radial-gradient(circle at 30% 94%,rgba(150,100,40,.12),transparent 30%)}
+.page{position:absolute;inset:0;padding:28px 38px 18px;display:flex;flex-direction:column}
+.rh{height:24px;font:700 12.5px/24px "Nanum Myeongjo",serif;color:#6b4a2b;text-align:center;border-bottom:1px solid rgba(107,74,43,.4);letter-spacing:.08em}
+.pb{flex:1;overflow:hidden;margin-top:14px;font-size:var(--fs,16px)}
+.folio{height:26px;text-align:center;font:15px/26px "IM Fell English",serif;color:#6b4a2b}
+.pb p{margin:0;text-indent:1em;text-align:justify;word-break:keep-all;font-size:1em;line-height:1.72}
+.pb p.first{text-indent:0}
+.pb p.first::first-letter{float:left;font:800 3.3em/1 "Nanum Myeongjo",serif;color:#6e1c18;padding:4px 9px 0 0}
+.pb p.cont{text-indent:0}
+.pb.solo{display:flex;align-items:center;justify-content:center;padding-bottom:40px}.pb.solo p{text-indent:0;text-align:center;max-width:15em}
+.hd{text-align:center;margin:6px 0 16px;color:#6e1c18}
+.hd h2{margin:6px 0 8px;font:800 30px/1.1 "Nanum Myeongjo",serif;color:#3b120f}
+.hd .dr{width:96px;height:4px;margin:0 auto;border-top:1px solid #6e1c18;border-bottom:1px solid #6e1c18}
+.toc{list-style:none;margin:0;padding:0}
+.toc a{display:flex;align-items:baseline;gap:6px;padding:7px 2px;color:#2a1d12;text-decoration:none;font-size:16.5px}
+.toc a:hover,.toc a:focus-visible{color:#6e1c18;outline:none}
+.toc .ld{flex:1;border-bottom:1.5px dotted rgba(107,74,43,.55);transform:translateY(-4px)}
+.toc .n{font:16px "IM Fell English",serif;color:#6b4a2b}
+.leather{background:radial-gradient(circle at 32% 22%,#7d2622 0,#5a1714 45%,#3d0e0c 100%);color:var(--gilt)}
+.leather.r{box-shadow:inset 16px 0 18px -10px rgba(0,0,0,.65),inset 0 0 60px rgba(0,0,0,.35)}
+.leather.l{box-shadow:inset -16px 0 18px -10px rgba(0,0,0,.65),inset 0 0 60px rgba(0,0,0,.35)}
+.leather .fr{position:absolute;inset:24px;border:2px solid rgba(201,162,74,.85)}
+.leather .fr2{position:absolute;inset:32px;border:1px solid rgba(201,162,74,.6)}
+.leather svg.em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.leather svg.co{position:absolute;width:34px;height:34px}
+.marble{background-color:#d9c08a}
+.marble::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 40px rgba(90,60,20,.25)}
+.ctl{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:8px 12px 6px}
+.ctl button{min-height:44px;min-width:44px;padding:0 16px;border-radius:3px;border:1px solid rgba(201,162,74,.6);background:#2a1f15;color:#ecd9a8;font:16px "Gowun Batang",serif;cursor:pointer}
+.ctl button:hover{background:#3a2a1b}
+.ctl button:focus-visible{outline:2px solid var(--gilt);outline-offset:2px}
+.ctl button:disabled{opacity:.35;cursor:default}
+.sf{display:flex;align-items:center;gap:6px;flex:0 1 330px}
+.sf input{flex:1;height:44px;padding:4px 12px 0;border:0;border-bottom:2px dashed rgba(110,28,24,.5);border-radius:2px;background:#f2e7cd;color:#2a1d12;font:24px/1 "Nanum Pen Script",cursive;box-shadow:inset 0 0 14px rgba(120,80,30,.25)}
+.sf input::placeholder{color:rgba(42,29,18,.45)}
+.sf input:focus-visible{outline:2px solid var(--gilt);outline-offset:2px}
+mark.ink{color:inherit;background:linear-gradient(transparent 52%,rgba(110,28,24,.32) 52%,rgba(110,28,24,.32) 92%,transparent 92%) no-repeat;background-size:100% 100%;animation:ink .7s ease-out .85s both}
+@keyframes ink{from{background-size:0 100%}to{background-size:100% 100%}}
+@media(max-width:600px){.sf{flex-basis:100%;order:-1}}
+@media(prefers-reduced-motion:reduce){mark.ink{animation:none}}
+#ind{min-width:7.5em;text-align:center;font:16px "Gowun Batang",serif;color:#e9dcbf}
+.hint{text-align:center;font-size:13px;color:rgba(233,220,191,.6);padding:0 12px 12px}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:rgba(233,220,191,.7);font-size:16px}
+#measure{position:absolute;left:-9999px;top:0;width:440px;height:640px;visibility:hidden}
+@media(prefers-reduced-motion:reduce){.leaf,.shift,.single .leaf.flipped{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="load" id="load">책을 펴는 중…</div>
+  <div class="scaler" id="scaler"><div class="book" id="book"><div class="shift" id="shift"></div></div></div>
+</div>
+<nav class="ctl" aria-label="책장 넘기기">
+  <button id="pv" aria-label="이전 장">‹ 이전</button>
+  <span id="ind" aria-live="polite"></span>
+  <button id="tc">목차</button>
+  <div class="sf" role="search"><input id="q" type="search" placeholder="찾을 낱말을 써 보세요" aria-label="책에서 찾기" autocomplete="off" enterkeyhint="search"><button type="button" id="sb">찾기</button></div>
+  <button id="nx" aria-label="다음 장">다음 ›</button>
+</nav>
+<div class="hint" id="hint" aria-live="polite">책장을 누르거나 밀어서, 또는 ← → 키로 넘기세요</div>
+<div id="measure"></div>
+<script>
+{
+const S=[
+{t:'마법학회',ps:[
+'영국에서 가장 크고 권위있는 마법사 단체입니다. 영국인이 마법사가 된다면 당연히 마법학회에 가입하는 게 다음 순서로 통용됩니다. 기존 마법사들도 그 방향을 많이 추천하고요. 마법학회에 속하면 무슨 일이든 무난하게 회장과 회원의 도움을 받고 헤쳐나갈 수 있습니다.',
+'회장은 큰 책임을 지고 회원들을 진두지휘하여 막강한 영향력을 행사합니다. 특히 마법과 관련하여 일어나는 분란에 적극 개입하여 인간 사회에 이적異蹟이 미치는 악영향을 줄이려 합니다. 회원들 역시 스스로 질서의 수호자라고 믿습니다.',
+'무분별한 호문쿨루스 개발 등 인간 사회 질서를 어지럽히는 행위에 대해 사적 처벌을 서슴지 않으니 마법을 배우고 다룰 때는 유의해주세요.',
+'하지만 어떤 정의를 추구하든 마법을 쓰는 한 자연을 속이고 어지럽히기는 마찬가지입니다.',
+'마법학회는 이미 죽음은 거스를 수 없다는 불문율을 파괴한 에피페론 주식회사를 자신들의 주적으로 삼았으며, 에피페론 역시 마법학회를 적대시합니다.']},
+{t:'연금술사회',ps:[
+'역사 자체는 마법학회보다 오래되었습니다. 자신들을 일종의 철학자로 간주합니다. 연금술을 실제 납에서 황금을 추출하는 행위보다 개념의 변화 과정을 비유하는 이미지로 설명합니다. 일종의 화학, 물리학, 약학 등 과학 분야와 맞닿아 있습니다. 성과를 물질로써 얻는 데 집중하며 하물며 눈에 보이지 않는 성과라도 사고관의 변화 등 가시적인 성취를 얻고 싶어 합니다.',
+'덧붙여 장삿속이 가장 밝아 타 조직보다 이해타산적인 면이 강합니다. 본인들에게 이득만 있다면 결과가 어떻든 상관하지 않습니다. 반대로 말하자면 손해를 입히는 자들은 세상 끝까지 추격하여 보복한다는 뜻입니다.']},
+{t:'마녀회',ps:[
+'광기가 깃든 낭만주의자의 모임으로 스스로를 밤이슬에 비친 달빛에서 태어난다고 주장합니다.',
+'전원 여성 마법사로 이루어진 조직입니다. 마법학회에 반해 세상에 인정받지 못하고 핍박받은 세월이 깁니다. 마법학회에 상대적으로 적은 인원수에도 더욱 결속력이 강하고 회원간 의리가 중시됩니다. 자연 친화적이고 약초학, 저주술, 축복에 두각을 드러냅니다. 이들의 힘과 연구의 원천은 각자가 가진 상처와 흉터, 이로 인한 광기입니다. 패밀리어로 소동물을 두는 경우가 많고 악마와 자연스럽게 소통합니다.']},
+{t:'드루이드 연맹',ps:[
+'유서깊은 환경주의자들입니다. 자연 그 자체로 모습을 바꾸는 둔갑이 특기입니다. 현대 사회에서는 환경 운동에 적극으로 참여하는 경우가 많습니다.',
+'고대 켈트 문화에 뿌리를 둔 사제 드루이드의 전통을 계승한 연맹 조직입니다. 자연의 순환과 생명의 균형을 신성시하며 숲과 강, 대지를 터전 삼아 활동합니다. 치유와 예언, 자연물 소환에 능하며 오랜 세월 구전으로 전해진 방대한 지식 체계를 보유합니다. 소통 체계로 룬 문자를 주로 쓰며 마녀회와는 데면데면합니다. 자연과 합일을 극한으로 추구하는 수행자는 동식물 등으로 완전히 형태를 바꾸고 인간의 모습으로 돌아가지 않기도 합니다.']},
+{t:'카르밀라의 딸들',ps:[
+'조지프 셰리든 레 퍼뉴의 소설 <카르밀라>에서 이름을 따온 조직입니다. 이름은 딸들이지만 성별에 무관하게 뱀파이어거나 유사한 특징을 가진 아종, 변종이라면 누구든지 받아주는 흡혈귀 친목회입니다. <카르밀라> 속 뱀파이어의 특징을 가진 정통 뱀파이어 소수와 아종 다수로 이루어져 있습니다. 회원 대개가 오랜 세월을 살아 보수적이지만 종족상 탐미적인 성향이 강해 사회 질서대로 움직이지 않습니다. 정통 뱀파이어든 아종, 변종 심지어 잡종이든 인간과는 사고방식이 다릅니다. 대개 젊고 수려한 용모에 매혹적인 분위기입니다. 결속은 느슨하나 오랜 수명으로 쌓은 튼튼한 자본력을 자랑합니다.',
+'잦은 배신으로 담피르는 받아주지 않습니다.']},
+{t:'엘프 클랜',ps:[
+'종친회라고 부르는 게 알맞습니다. 오랜 수명과 날카로운 감각을 지닌 종족으로 인간 사회와 최소한의 접점을 유지합니다. 외부인에게는 클랜의 내부를 공개하지 않고, 지독할 만큼 혈연중심적입니다. 타 종족과 결합과 혼혈을 배척하며 근친혼이 자연스럽습니다. 배타적이고 자신들의 안위를 최우선으로 둡니다. 자연 친화적이라는 점은 드루이드 연맹과 비슷하지만 엘프 클랜은 자연 보호를 넘어서 과학 기술을 배척하고 모든 걸 자연의 시대로 되돌려야 한다고 강력히 주장합니다. 자연 속에 공동체를 이루어 생활하지만 숲이 줄어든 지금 그들의 터전도 많이 협소해졌습니다. 긴 역사를 따라 방대한 자연 지식과 고유한 언어 체계를 보유합니다. 특히 궁술에 강합니다.',
+'뜻밖에도 혼혈은 각 종족의 장점만 닮게 태어난다고 합니다. 클랜에서 일가족이 쫓겨나지만요.']},
+{t:'MI5',ps:[
+'보안부는 국내 첩보를 담당합니다. 주로 대테러 활동을 하며, 방첩, 국가 기밀 보호와 보안 자문을 합니다. 체포권이 없어 정보를 모으고 분석하면 경찰에게 넘깁니다. 본부는 런던 템스강 옆에 있는 템스 하우스입니다. 수장은 국장이라고 불립니다. 요원들의 신원은 엄격히 비밀로 유지됩니다. 초자연적 존재들의 동향 역시 감시 대상에 포함되어 있는 것으로 알려져 있습니다. 에피페론은 설립 당시 국가에 협조하며 규모를 키워왔고 2050년대에 이르는 현재에도 정부와 MI5에게 크게 협조합니다.']},
+{t:'피타고라스의 삼각형',ps:[
+'약칭은 피세모. 피타고라스 학파의 정신을 이어받은 자칭 철학자들입니다. 철학자라고 하지만 조직 구성은 일종의 컬트 교단과 교단원에 가깝습니다. 콩을 먹지 않고, 수식을 통해 마법을 시전합니다. 피타고라스의 삼각형 일원을 뜻하는 작은 세모가 되기 위해서는 최소 석박 수준의 엄격한 시험 절차를 밟아야 합니다. 배경 지식과 높은 학습 과정이 없으면 그들의 마법을 이해하기 어렵습니다. 첨단 과학 기술도 고도로 발전한 수학 계산을 요구하므로 피타고라스의 삼각형의 일원들이 좋아합니다.']},
+{t:'수인들',ps:[
+'동물의 특징과 인간의 특징을 동시에 가진 이종족입니다. 크고 작은 연합이 많아 일일이 세지 못합니다. 대개 자신과 비슷한 동물군과 그 아종끼리 어울립니다. 그들의 금기를 존중하지 않는 행동만 아니면 크게 척을 질 일은 없습니다.']},
+{t:'',solo:true,ps:['이외에도 해양생물들의 동맹, 드라이어드의 모임 등 갖가지 비밀 단체가 있습니다.']}
+];
+const PW=440,PH=640;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HEADPIECE='<svg width="150" height="16" viewBox="0 0 160 16" aria-hidden="true"><path d="M4 8H58M102 8H156" stroke="currentColor" stroke-width="1"/><path d="M58 8q6-7 12 0q-6 7-12 0M102 8q-6-7-12 0q6 7 12 0" fill="none" stroke="currentColor" stroke-width="1"/><path d="M80 1l7 7-7 7-7-7z" fill="currentColor"/><circle cx="4" cy="8" r="1.6" fill="currentColor"/><circle cx="156" cy="8" r="1.6" fill="currentColor"/></svg>';
+const heading=t=>`<div class="hd">${HEADPIECE}<h2>${esc(t)}</h2><div class="dr"></div></div>`;
+const EMBLEM=(sz)=>{let st='';for(let i=0;i<16;i++){const a=i*Math.PI/8,r=i%2?18:40;st+=(i?'L':'M')+(60+r*Math.sin(a)).toFixed(1)+' '+(60-r*Math.cos(a)).toFixed(1)}
+return `<svg class="em" width="${sz}" height="${sz}" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#c9a24a"><path d="M60 2L118 60L60 118L2 60Z" stroke-width="1.5"/><path d="M60 10L110 60L60 110L10 60Z" stroke-width=".8"/><circle cx="60" cy="60" r="46" stroke-width="1.2"/><circle cx="60" cy="60" r="42" stroke-width=".6"/><path d="${st}Z" stroke-width="1.2"/><circle cx="60" cy="60" r="9" stroke-width="1.2"/></g><circle cx="60" cy="60" r="3.5" fill="#c9a24a"/></svg>`};
+const CORNER=(pos)=>`<svg class="co" style="${pos}" viewBox="0 0 34 34" aria-hidden="true"><path d="M2 32V14Q2 2 14 2H32M8 32Q8 8 32 8M14 20q0-6 6-6" fill="none" stroke="#c9a24a" stroke-width="1.3"/><circle cx="14" cy="14" r="2" fill="#c9a24a"/></svg>`;
+const coverHTML=(big)=>`<div class="fr"></div><div class="fr2"></div>${CORNER('left:38px;top:38px')}${CORNER('right:38px;top:38px;transform:scaleX(-1)')}${CORNER('left:38px;bottom:38px;transform:scaleY(-1)')}${CORNER('right:38px;bottom:38px;transform:scale(-1,-1)')}${EMBLEM(big?170:96)}`;
+
+let faces=[],secFace=[];
+function mkPage(rh){const m=document.getElementById('measure');m.innerHTML=`<div class="page"><div class="rh">${esc(rh)}</div><div class="pb"></div><div class="folio">0</div></div>`;return m.querySelector('.pb')}
+function paginate(){
+  const pages=[];
+  S.forEach((sec,si)=>{
+    const pb=mkPage(sec.t);
+    pb.innerHTML=(sec.t?heading(sec.t):'')+sec.ps.map((p,pi)=>`<p class="${pi||sec.solo?'':'first'}">${esc(p)}</p>`).join('');if(sec.solo)pb.classList.add('solo');
+    let fs=16;pb.style.setProperty('--fs',fs+'px');
+    while(pb.scrollHeight>pb.clientHeight-4&&fs>11){fs-=.25;pb.style.setProperty('--fs',fs+'px')}
+    secFace[si]=pages.length;
+    pages.push({html:pb.innerHTML,txt:pb.textContent,sec:sec.t,fs,solo:!!sec.solo});
+  });
+  faces=[{k:'cover'},{k:'end'},{k:'fly'},{k:'fly'},{k:'toc'}];
+  pages.forEach((p,i)=>faces.push({k:'page',html:p.html,txt:p.txt,sec:p.sec,fs:p.fs,solo:p.solo,n:i+1}));
+  secFace=secFace.map(i=>i+5);
+  if(faces.length%2)faces.push({k:'blank'});
+  faces.push({k:'end'},{k:'backcover'});
+  document.getElementById('measure').innerHTML='';
+}
+function faceInner(f,side){
+  if(f.k==='cover')return{cls:'leather '+side,html:coverHTML(true)};
+  if(f.k==='backcover')return{cls:'leather '+side,html:coverHTML(false)};
+  if(f.k==='end')return{cls:'marble '+side,html:''};
+  if(f.k==='blank'||f.k==='rev'||f.k==='fly')return{cls:'paper '+side,html:''};
+  if(f.k==='toc'){
+    const li=S.map((s,i)=>!s.t?'':`<li><a href="#" data-go="${secFace[i]}"><span>${esc(s.t)}</span><span class="ld"></span><span class="n">${faces[secFace[i]].n}</span></a></li>`).join('');
+    return{cls:'paper '+side,html:`<div class="page"><div class="rh"></div><div class="pb">${heading('목차')}<ol class="toc">${li}</ol></div><div class="folio"></div></div>`};
+  }
+  return{cls:'paper '+side,html:`<div class="page"><div class="rh">${esc(f.sec)}</div><div class="pb${f.solo?' solo':''}" style="--fs:${f.fs}px">${f.html}</div><div class="folio">— ${f.n} —</div></div>`};
+}
+
+const book=document.getElementById('book'),shift=document.getElementById('shift'),scaler=document.getElementById('scaler');
+let mode=null,leaves=[],cur=0,busy=null;
+const DUR=matchMedia('(prefers-reduced-motion: reduce)').matches?0:900;
+function build(){
+  shift.innerHTML='';leaves=[];
+  const pairs=[];
+  if(mode==='spread'){for(let i=0;i<faces.length;i+=2)pairs.push([faces[i],faces[i+1],i,i+1])}
+  else faces.forEach((f,i)=>pairs.push([f,f.k==='cover'||f.k==='backcover'?{k:'backcover_rev'}:{k:'rev'},i,-1]));
+  pairs.forEach(([a,b,ia,ib])=>{
+    const L=document.createElement('div');L.className='leaf';L.style.left=(mode==='spread'?PW:0)+'px';
+    const fa=faceInner(a,'r'),fb=b.k==='backcover_rev'?{cls:'leather l',html:''}:faceInner(b,'l');
+    L.innerHTML=`<div class="face front ${fa.cls}" data-f="${ia}">${fa.html}</div><div class="face back ${fb.cls}" data-f="${ib}">${fb.html}</div>`;
+    shift.appendChild(L);leaves.push(L);
+  });
+  book.classList.toggle('single',mode==='single');
+}
+function setZ(){const n=leaves.length;leaves.forEach((l,i)=>l.style.zIndex=l.classList.contains('flipped')?i+1:n*2-i)}
+function setShift(){
+  shift.style.transform=mode!=='spread'?'none':cur===0?`translateX(${-PW/2}px)`:cur===leaves.length?`translateX(${PW/2}px)`:'none';
+}
+function anchor(){if(mode==='spread')return cur<leaves.length?2*cur:2*cur-1;return cur}
+function curFor(f){return mode==='spread'?Math.ceil(f/2):f}
+function setInstant(c){
+  book.classList.add('noanim');cur=c;
+  leaves.forEach((l,i)=>l.classList.toggle('flipped',i<cur));setZ();setShift();
+  void book.offsetWidth;book.classList.remove('noanim');ui();
+}
+function step(dir){
+  if(dir>0&&cur>=leaves.length||dir<0&&cur<=0)return false;
+  const i=dir>0?cur:cur-1,l=leaves[i];
+  l.style.zIndex=9999;l.classList.toggle('flipped',dir>0);cur+=dir;setShift();
+  clearTimeout(l._t);l._t=setTimeout(setZ,DUR);ui();return true;
+}
+function go(target){
+  clearInterval(busy);
+  const run=()=>{if(cur===target||!step(cur<target?1:-1))clearInterval(busy)};
+  run();busy=setInterval(run,DUR?130:0);
+}
+const NAME={cover:'표지',end:'면지',fly:'속지',toc:'목차',backcover:'뒤표지'};
+function ui(){
+  const vis=mode==='spread'?[cur>0?faces[2*cur-1]:null,cur<leaves.length?faces[2*cur]:null]:[faces[cur]];
+  const ns=vis.filter(f=>f&&f.k==='page').map(f=>f.n);
+  let t=ns.length?ns.join('–')+'쪽':'';
+  if(!t){const f=vis.find(f=>f&&NAME[f.k]);t=f?NAME[f.k]:''}
+  document.getElementById('ind').textContent=t;
+  document.getElementById('pv').disabled=cur<=0;
+  document.getElementById('nx').disabled=cur>=leaves.length;
+}
+function layout(){
+  const m=innerWidth>=760?'spread':'single';
+  if(m!==mode){const a=mode?anchor():0;mode=m;build();setInstant(curFor(a))}
+  const bw=mode==='spread'?2*PW:PW,st=document.getElementById('stage');
+  const s=Math.min((st.clientWidth-24)/bw,(st.clientHeight-20)/PH,1.35);
+  scaler.style.width=bw*s+'px';scaler.style.height=PH*s+'px';
+  book.style.width=bw+'px';book.style.height=PH+'px';shift.style.width=bw+'px';
+  book.style.transform=`scale(${s})`;
+}
+
+book.addEventListener('click',e=>{
+  const a=e.target.closest('[data-go]');
+  if(a){e.preventDefault();e.stopPropagation();go(curFor(+a.dataset.go));return}
+  if(cur===0)return go(cur+1);if(cur===leaves.length)return go(cur-1);
+  const r=book.getBoundingClientRect();(e.clientX-r.left)/r.width>(mode==='spread'?.5:.38)?go(cur+1):go(cur-1);
+});
+let tx=null;
+book.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+book.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>40){e.preventDefault();go(cur+(dx<0?1:-1))}});
+document.getElementById('pv').onclick=()=>go(cur-1);
+document.getElementById('nx').onclick=()=>go(cur+1);
+document.getElementById('tc').onclick=()=>go(curFor(4));
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input'))return;if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1)});
+const hint=document.getElementById('hint'),HINT=hint.textContent;let lastQ='',hitIx=-1,ht;
+function unmark(){book.querySelectorAll('mark.ink').forEach(m=>{const p=m.parentNode;m.replaceWith(document.createTextNode(m.textContent));p.normalize()})}
+function markFace(fi,q){
+  const lq=q.toLowerCase();
+  book.querySelectorAll(`.face[data-f="${fi}"] .pb`).forEach(pb=>{
+    const w=document.createTreeWalker(pb,NodeFilter.SHOW_TEXT),nodes=[];let n;while(n=w.nextNode())nodes.push(n);
+    nodes.forEach(t=>{
+      const s=t.nodeValue,ls=s.toLowerCase();let i=ls.indexOf(lq);if(i<0)return;
+      const fr=document.createDocumentFragment();let k=0;
+      while(i>=0){fr.append(s.slice(k,i));const m=document.createElement('mark');m.className='ink';m.textContent=s.slice(i,i+q.length);fr.append(m);k=i+q.length;i=ls.indexOf(lq,k)}
+      fr.append(s.slice(k));t.replaceWith(fr);
+    });
+  });
+}
+function say(t){hint.textContent=t;clearTimeout(ht);ht=setTimeout(()=>hint.textContent=HINT,6000)}
+const qi=document.getElementById('q');let composing=false,pending=false;
+qi.addEventListener('compositionstart',()=>{composing=true});
+qi.addEventListener('compositionend',()=>{composing=false;if(pending){pending=false;setTimeout(search,0)}});
+qi.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();if(e.isComposing||e.keyCode===229||composing){pending=true;return}setTimeout(search,0)});
+document.getElementById('sb').addEventListener('click',()=>{if(composing){pending=true;return}setTimeout(search,0)});
+function search(){
+  let q=qi.value.normalize('NFC').trim();unmark();
+  if(!q){say(HINT);return}
+  const find=q=>faces.map((f,i)=>f.k==='page'&&f.txt.normalize('NFC').toLowerCase().includes(q.toLowerCase())?i:-1).filter(i=>i>=0);
+  let hits=find(q);
+  if(!hits.length&&q.length>1&&q.slice(-1)===q.slice(-2,-1)){const q2=q.slice(0,-1);const h2=find(q2);if(h2.length){q=q2;qi.value=q2;hits=h2}}
+  if(!hits.length){say(`‘${q}’ — 이 책에는 그런 낱말이 없어요`);return}
+  hitIx=q===lastQ?(hitIx+1)%hits.length:0;lastQ=q;
+  const fi=hits[hitIx];go(curFor(fi));markFace(fi,q);
+  say(`‘${q}’ — ${faces[fi].n}쪽`+(hits.length>1?` (${hitIx+1}/${hits.length}, 다시 누르면 다음 쪽)`:''));
+  qi.blur();
+}
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,80)});
+
+(async()=>{
+  const m=document.getElementById('measure');
+  m.innerHTML='<div class="page"><div class="pb">'+S.map(s=>heading(s.t)+s.ps.map(p=>`<p class="first">${esc(p)}</p>`).join('')).join('')+heading('목차')+'</div><div class="folio">0123456789—</div></div>';
+  void m.offsetHeight;
+  try{await document.fonts.ready}catch(_){}
+  paginate();
+  document.getElementById('load').remove();
+  layout();
+})();
+}
+</script>
+</body>
+</html>
